@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Assessment Report</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="report-wrapper">
+        <header>
+            <p class="tagline">Student Assessment Report</p>
+            <hr>
+            <h1 id="studentName">Loading...</h1>
+
+            <p id="testDate" class="date-text"></p>
+            <a href="#" id="downloadLink" class="download-btn">📥 Download Report as PDF</a>
+        </header>
+
+        <section class="summary-card">
+            <h2>Summary of scores</h2>
+            <div class="layout-grid">
+                <div class="score-ball">
+                    <div class="ball-label">Overall Score</div>
+                    <div id="ballColor" class="ball-value">
+                        <span id="overallScore">0</span><span class="sub">/9</span>
+                    </div>
+                </div>
+
+                <div class="skills-bars">
+                    <div class="bar-row">
+                        <span>Personality</span>
+                        <div class="track">
+                            <div id="personalityBar" class="fill"></div>
+                        </div>
+                        <span id="personalityVal">0/9</span>
+                    </div>
+                    <div class="bar-row">
+                        <span>Fluency</span>
+                        <div class="track">
+                            <div id="fluencyBar" class="fill"></div>
+                        </div>
+                        <span id="fluencyVal">0/9</span>
+                    </div>
+                    <div class="bar-row">
+                        <span>Vocabulary</span>
+                        <div class="track">
+                            <div id="vocabularyBar" class="fill"></div>
+                        </div>
+                        <span id="vocabularyVal">0/9</span>
+                    </div>
+                    <div class="bar-row">
+                        <span>Grammar</span>
+                        <div class="track">
+                            <div id="grammarBar" class="fill"></div>
+                        </div>
+                        <span id="grammarVal">0/9</span>
+                    </div>
+                </div>
+
+                <div class="chart-area">
+                    <canvas id="doughnutChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="feedback-section">
+            <h2>Descriptive feedback</h2>
+            <div id="feedbackOutput"></div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

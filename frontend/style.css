@@ -1,0 +1,210 @@
+:root {
+    /* These are our standard colors for the report status levels */
+    --navy: #2c3e50;
+    --red: #e74c3c;
+    --yellow: #f1c40f;
+    --green: #2ecc71;
+    --page-bg: #f5f7f8;
+    --card-bg: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--page-bg);
+    padding: 40px 20px;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+.tagline {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* Creates the professional 'white card' look for the report */
+
+.report-wrapper {
+    background: var(--card-bg);
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    padding: 50px;
+    border-radius: 8px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+    border-left: 1px solid #ddd;
+    border-right: 1px solid #ddd;
+}
+
+
+/* Aligns the Score Shield, Progress Bars, and Chart side-by-side */
+
+.layout-grid {
+    display: grid;
+    grid-template-columns: 140px 1fr 220px;
+    gap: 40px;
+    align-items: center;
+    margin-top: 30px;
+}
+
+
+/* Styles the 'Overall Score' ball at the top */
+
+.score-ball {
+    border-radius: 50% 50% 12px 12px;
+    overflow: hidden;
+    text-align: center;
+    width: 140px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.ball-label {
+    background: var(--navy);
+    color: white;
+    padding: 10px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.ball-value {
+    color: white;
+    padding: 25px 0;
+    font-size: 44px;
+    font-weight: bold;
+}
+
+
+/* Layout for the individual skill rows (Name - Bar - Score) */
+
+.bar-row {
+    display: grid;
+    grid-template-columns: 110px 1fr 50px;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+
+/* The gray background track of the progress bars */
+
+.track {
+    background: #eee;
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+
+/* The colorful filling that grows based on the score */
+
+.fill {
+    height: 100%;
+    width: 0%;
+    transition: width 1.5s ease;
+}
+
+
+/* Sizing the chart area so the hover animation doesn't get cut off */
+
+.chart-area {
+    width: 220px;
+    height: 220px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* Styling for the PDF download link */
+
+.download-btn {
+    display: inline-block;
+    color: var(--speechace-blue, #00AEEF);
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 20px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.download-btn:hover {
+    text-decoration: underline;
+}
+
+
+/* Settings for the sliding feedback cards */
+
+.feedback-card {
+    margin-bottom: 25px;
+    padding: 25px;
+    border-radius: 8px;
+    border-left: 8px solid #ccc;
+    border-right: 8px solid #ccc;
+    opacity: 0;
+    transform: translateX(150px);
+    animation: slideInRight 1s ease-out forwards;
+}
+
+
+/* Automatically capitalizes the first letter of skill names */
+
+.feedback-card h3,
+.bar-row span {
+    text-transform: capitalize;
+}
+
+
+/* The animation that slides cards in from the right */
+
+@keyframes slideInRight {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* Colors for the feedback cards based on performance tiers */
+
+.tier-excellent {
+    background: #f0fff4;
+    border-color: var(--green);
+}
+
+.tier-good {
+    background: #fffcf0;
+    border-color: var(--yellow);
+}
+
+.tier-poor {
+    background: #fff5f5;
+    border-color: var(--red);
+}
+
+
+/* Special rules to make sure colors show up when saving as PDF */
+
+@media print {
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+    }
+    .download-btn {
+        display: none !important;
+    }
+    body {
+        background-color: white !important;
+        padding: 0 !important;
+    }
+    .report-wrapper {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+        width: 100% !important;
+        margin: 0 !important;
+    }
+}
