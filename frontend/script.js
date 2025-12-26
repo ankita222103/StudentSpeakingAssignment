@@ -1,5 +1,5 @@
 // The link to our backend server where the student data lives
-const API_URL = "http://localhost:3000/api/report";
+const API_URL = "const API_URL = " / api / report ";
 
 // A library of professional feedback sentences based on different score levels
 const feedbackBank = {
