@@ -186,7 +186,86 @@ body {
 }
 
 
-/* Special rules to make sure colors show up when saving as PDF */
+/* For Tablets (Screens smaller than 850px) */
+
+@media screen and (max-width: 850px) {
+    .report-wrapper {
+        padding: 30px;
+        /* Reduce padding to save space */
+        margin: 10px;
+    }
+    .layout-grid {
+        grid-template-columns: 1fr 1fr;
+        /* Two columns: Shield and Chart on top */
+        gap: 20px;
+    }
+    .skills-bars {
+        grid-column: span 2;
+        /* Move bars to their own row below */
+        order: 3;
+    }
+}
+
+
+/* For Mobile Phones (Screens smaller than 550px) */
+
+@media screen and (max-width: 550px) {
+    body {
+        padding: 10px;
+    }
+    .report-wrapper {
+        padding: 20px 15px;
+    }
+    h1 {
+        font-size: 24px;
+        /* Shrink title so it doesn't wrap weirdly */
+    }
+    /* Stack everything in one single column */
+    .layout-grid {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .score-ball {
+        margin-bottom: 20px;
+    }
+    .skills-bars {
+        width: 100%;
+    }
+    /* Adjust the bars to fit small screens */
+    .bar-row {
+        grid-template-columns: 1fr;
+        /* Stack skill name above the bar */
+        gap: 5px;
+        margin-bottom: 25px;
+        text-align: left;
+    }
+    .track {
+        height: 12px;
+        /* Make bars slightly thicker for easier viewing on touch */
+    }
+    /* Shrink the chart so it doesn't overflow the screen */
+    .chart-area {
+        width: 200px;
+        height: 200px;
+    }
+    .feedback-card {
+        transform: none;
+        /* Disable slide-in on mobile for better performance */
+        animation: fadeIn 0.8s ease-in forwards;
+        padding: 15px;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
 
 @media print {
     * {
@@ -206,5 +285,11 @@ body {
         border: 1px solid #ddd !important;
         width: 100% !important;
         margin: 0 !important;
+    }
+    /* Makes sure the Doughnut Chart and Score Shield stay visible */
+    canvas,
+    .score-ball {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
     }
 }
